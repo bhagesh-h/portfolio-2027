@@ -10,17 +10,16 @@
   /* ---------- Theme toggle ------------------------------------------------ */
   var toggle = document.querySelector('.theme-toggle');
 
-  function currentTheme() {
-    var set = root.getAttribute('data-theme');
-    if (set === 'light' || set === 'dark') return set;
-    return darkScheme.matches ? 'dark' : 'light';
+  // The inline script in index.html has already set data-theme.
+  function currentTheme() { return root.getAttribute('data-theme'); }
+
+  function savedTheme() {
+    try { return localStorage.getItem('theme'); } catch (e) { return null; }
   }
 
-  function syncThemeUi() {
-    var theme = currentTheme();
-    if (toggle) {
-      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    }
+  function setTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (toggle) toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     var paper = getComputedStyle(root).getPropertyValue('--paper').trim();
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
       m.setAttribute('content', paper);
@@ -31,13 +30,16 @@
   if (toggle) {
     toggle.addEventListener('click', function () {
       var next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
-      syncThemeUi();
+      setTheme(next);
     });
   }
-  darkScheme.addEventListener('change', syncThemeUi);
-  syncThemeUi();
+  // Follow the system until the visitor picks a theme.
+  darkScheme.addEventListener('change', function (e) {
+    var saved = savedTheme();
+    if (saved !== 'light' && saved !== 'dark') setTheme(e.matches ? 'dark' : 'light');
+  });
+  setTheme(currentTheme() || (darkScheme.matches ? 'dark' : 'light'));
 
   /* ---------- Header state + current section in the nav -------------------- */
   var header = document.querySelector('.site-header');
@@ -148,7 +150,8 @@
     var active = new Map(), pool = [], fading = [], pendingOn = [], made = 0;
     var halo = null, haloBox = null;
     var mouse = { x: 0, y: 0, cx: 0, cy: 0, on: false, dirty: false };
-    var raf = 0, nextSpawn = 0, liveRects = [];
+    var IDLE_MS = 100;   // how often the layer wakes while the pointer is still
+    var raf = 0, idleTimer = 0, nextSpawn = 0, liveRects = [];
     var rand = Math.random;
 
     function colX(r, c) { return c * DX + ((r & 1) ? DX / 2 : 0); }
@@ -375,7 +378,7 @@
 
     function tick(now) {
       raf = 0;
-      if (document.hidden) return;
+      if (document.hidden || reduceMotion.matches) return;
       readLive();
       if (pendingOn.length) {
         pendingOn.forEach(function (el) { el.classList.add('on'); });
@@ -395,10 +398,15 @@
         }
       });
       while (fading.length && fading[0].at <= now) pool.push(fading.shift().el);
-      raf = requestAnimationFrame(tick);
+      // New cells need the very next frame to fade in; otherwise doze until the
+      // timer, the pointer or a scroll wakes the layer.
+      if (pendingOn.length) wake();
+      else idleTimer = setTimeout(wake, IDLE_MS);
     }
-    function start() {
-      if (!raf && !reduceMotion.matches && !document.hidden) raf = requestAnimationFrame(tick);
+    function wake() {
+      if (raf || reduceMotion.matches || document.hidden) return;
+      clearTimeout(idleTimer);
+      raf = requestAnimationFrame(tick);
     }
 
     // Reduced motion: a still scattering of letters, no fades, no cursor response.
@@ -422,6 +430,7 @@
       mouse.cx = e.clientX; mouse.cy = e.clientY;
       mouse.x = e.pageX; mouse.y = e.pageY;
       mouse.on = true; mouse.dirty = true;
+      wake();
     }
     document.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') track(e); }, { passive: true });
     document.addEventListener('pointerdown', track, { passive: true });
@@ -433,8 +442,10 @@
         active.forEach(function (cell) { cell.el.classList.toggle('on', !underFixed(cell.x, cell.y)); });
         return;
       }
-      if (!mouse.on) return;
-      mouse.x = mouse.cx + window.scrollX; mouse.y = mouse.cy + window.scrollY; mouse.dirty = true;
+      if (mouse.on) {
+        mouse.x = mouse.cx + window.scrollX; mouse.y = mouse.cy + window.scrollY; mouse.dirty = true;
+      }
+      wake();
     }, { passive: true });
 
     var rebuildTimer = 0;
@@ -442,15 +453,15 @@
 
     readLive();
     build();
-    start();
+    wake();
     if ('ResizeObserver' in window) new ResizeObserver(rebuildSoon).observe(document.body);
     else window.addEventListener('resize', rebuildSoon);
     window.addEventListener('load', rebuildSoon);
     document.addEventListener('toolslayout', function () { setTimeout(build, 700); });   // after the logos settle
     setTimeout(build, 1300);                                // after the hero's entrance has settled
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuildSoon);
-    document.addEventListener('visibilitychange', start);
-    reduceMotion.addEventListener('change', function () { build(); start(); });
+    document.addEventListener('visibilitychange', wake);
+    reduceMotion.addEventListener('change', function () { build(); wake(); });
     document.addEventListener('themechange', drawHalo);
   }
 })();

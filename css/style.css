@@ -5,10 +5,13 @@
    Motif: the R hex sticker that all four project logos share, on a paper ground.
    ========================================================================== */
 
+/* The fonts are subset to keep them small. Sans and Mono 400 cover basic Latin,
+   German and common punctuation (Sans also common accents); Mono 500 holds only
+   A, T, G and C, for the hexagons. */
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("../fonts/bricolage-grotesque-opsz.woff2") format("woff2");
-  font-weight: 200 800;
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
@@ -29,7 +32,7 @@
 
 /* ---------- Tokens --------------------------------------------------------
    Colour comes from the assets: the sticker orange, engraving ink and sticker
-   white of the logos; the navy T-shirt and golden-hour light of the photo. */
+   white of the logos; the navy T-shirt of the photo. */
 :root {
   --paper: #F2F4F7;
   --surface: #FFFFFF;
@@ -39,7 +42,6 @@
   --orange: #EE6F0F;        /* logo hexagon */
   --orange-text: #B04A00;   /* orange that passes AA for small text on paper */
   --navy: #2D3A55;          /* T-shirt */
-  --gold: #F2C27A;          /* evening sun on the alpaca */
   --on-orange: #12151B;
   --sticker-rim: #FBF3F0;   /* the pale border on the logo stickers */
   --hex-a: #F48A2C;
@@ -74,40 +76,13 @@
 
   --gutter: clamp(16px, 4vw, 40px);
   --header-h: 3.75rem;
-  --radius: 18px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0E1014;
-    --surface: #161A21;
-    --ink: #ECEEF2;
-    --muted: #9AA3B3;
-    --line: #272C36;
-    --orange: #F07A1E;
-    --orange-text: #FF9A52;
-    --navy: #93A9D1;
-    --gold: #EFCC90;
-    --on-orange: #12151B;
-    --hex-a: #F58A2E;
-    --hex-b: #DE5E08;
-    --shadow: 0 0 0;
-    --nt-a: #F07A1E;
-    --nt-t: #34466B;
-    --nt-g: #B9802F;
-    --nt-c: #3A404C;
-  --nt-opacity: 0.6;
-    --nt-opacity: 0.6;
-  --film-opacity: 0.85;
-    --film-opacity: 0.85;
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .3 0 0 0 -.125'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
-    color-scheme: dark;
-  }
-}
+/* data-theme is always set by the inline script in index.html, which falls back
+   to the system preference. */
 :root[data-theme="dark"] {
   --paper: #0E1014;
   --surface: #161A21;
@@ -117,7 +92,6 @@
   --orange: #F07A1E;
   --orange-text: #FF9A52;
   --navy: #93A9D1;
-  --gold: #EFCC90;
   --on-orange: #12151B;
   --hex-a: #F58A2E;
   --hex-b: #DE5E08;
@@ -126,6 +100,8 @@
   --nt-t: #34466B;
   --nt-g: #B9802F;
   --nt-c: #3A404C;
+  --nt-opacity: 0.6;
+  --film-opacity: 0.85;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .3 0 0 0 -.125'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
@@ -166,7 +142,6 @@ h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
 :where(ul[role="list"], ol[role="list"]) { list-style: none; padding: 0; }
 a { color: inherit; text-underline-offset: 0.2em; }
 button { font: inherit; color: inherit; }
-strong { font-weight: 650; }
 
 ::selection { background: var(--orange); color: var(--on-orange); }
 
@@ -245,7 +220,6 @@ strong { font-weight: 650; }
   height: var(--header-h);
 }
 
-
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -267,10 +241,6 @@ strong { font-weight: 650; }
 
 :root[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: scale(0.6); }
 :root[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .icon-moon { opacity: 0; transform: scale(0.6); }
-  :root:not([data-theme="light"]) .theme-toggle .icon-sun { opacity: 1; transform: none; }
-}
 
 /* ---------- Nav: floating pill in the thumb zone on phones ---------------- */
 .nav {
@@ -342,7 +312,6 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 .hero-copy { position: relative; z-index: 1; min-width: 0; display: grid; gap: 1.1rem; }
 
-
 .hero-name {
   font-size: var(--step-4);
   font-weight: 760;
@@ -359,7 +328,6 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   color: var(--navy);
 }
 .hero-lede { max-width: 34rem; color: var(--muted); }
-
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.4rem; }
 
@@ -452,7 +420,6 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 .section-lede { color: var(--muted); max-width: 38rem; }
 
-
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -463,10 +430,8 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   background: linear-gradient(var(--orange), var(--orange)) 0 calc(50% + 0.75em) / 0 2px no-repeat;
   transition: background-size 0.35s var(--ease-out);
 }
-.text-link .icon { transition: transform 0.3s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .text-link:hover { background-size: 100% 2px; }
-  .text-link:hover .icon { transform: translate(2px, -2px); }
 }
 /* "Find more projects here" with the GitHub tile beside it. */
 .more {
@@ -477,7 +442,6 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   margin-top: 1.25rem;
 }
 .more-text { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; }
-.more .elsewhere li { flex: 0 0 auto; }
 /* Phones: keep the GitHub tile on the same line as the text. */
 @media (max-width: 480px) {
   .more { gap: 10px; }
@@ -523,6 +487,7 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   transition: width 0.55s var(--ease-out), opacity 0.4s ease;
 }
 .tool-hex:focus-visible { outline-offset: 6px; border-radius: 12px; }
+.tool-hex picture { height: 100%; }
 .tool-hex img {
   width: 100%;
   height: 100%;
@@ -538,7 +503,7 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   top: 50%;
   left: calc(var(--pad) + var(--hexw) / 2);
   right: var(--pad);
-  height: calc(var(--hexw) * 1.155 * 0.72);
+  height: max(calc(var(--hexw) * 1.155 * 0.72), 7.25rem);   /* never shorter than its text */
   transform: translateY(-50%);
   border-radius: 0 999px 999px 0;
   background: linear-gradient(135deg, var(--hex-a), var(--hex-b));
@@ -587,10 +552,8 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* Open state, shared by every layout. */
-.tool.is-open .tool-bg,
-.tool:has(:focus-visible) .tool-bg { opacity: 1; }
-.tool.is-open .tool-panel-inner,
-.tool:has(:focus-visible) .tool-panel-inner { opacity: 1; transition-delay: 0.2s; }
+.tool.is-open .tool-bg { opacity: 1; }
+.tool.is-open .tool-panel-inner { opacity: 1; transition-delay: 0.2s; }
 
 /* Phones: a 2 x 2 grid. The open logo moves to the top and takes the whole
    row with its label; the other three shrink into one row of three beneath it
@@ -605,6 +568,7 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   .tools:has(.tool.is-open) .tool.is-open { grid-column: 1 / -1; justify-content: flex-start; }
   .tool.is-open .tool-hex { width: var(--hexw); }
   .tool.is-open .tool-panel { width: calc(100cqi - var(--hexw)); }
+  .tool:not(.is-open) .tool-panel { visibility: hidden; }   /* keep closed links out of the tab order */
   .tools { --panel-w: calc(100cqi - var(--hexw)); }
   .tool-panel-inner { padding: 0 12px 0 14px; }
   .tool-line { font-size: 0.8125rem; }
@@ -620,15 +584,21 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   .tools {
     display: flex;
     gap: 0;
-    --hexw: min(21cqi, 232px);   /* logo, open or at rest */
-    --hex-sm: min(12.5cqi, 140px); /* the others while one is open */
-    --panel-w: min(30cqi, 330px);
+    /* The row fills 100cqi at rest (4 logos + 6 pads) and with one logo open
+       (logo + panel + 3 small logos + 6 pads). */
+    --hexw: 23.2cqi;      /* logo, open or at rest */
+    --hex-sm: 12.5cqi;    /* the others while one is open */
+    --panel-w: 32cqi;
     --pad: 1.2cqi;
   }
   .tool { flex: none; padding-inline: var(--pad); }
+  .tool:first-child { margin-left: calc(-1 * var(--pad)); }   /* line up with the text edges */
+  .tool:last-child { margin-right: calc(-1 * var(--pad)); }
   .tool-hex { width: var(--hexw); }
   .tool.is-open .tool-panel,
   .tool:has(:focus-visible) .tool-panel { width: var(--panel-w); }
+  .tool:has(:focus-visible) .tool-bg { opacity: 1; }
+  .tool:has(:focus-visible) .tool-panel-inner { opacity: 1; transition-delay: 0.2s; }
   .tools:has(.tool.is-open, .tool :focus-visible) .tool:not(.is-open):not(:has(:focus-visible)) .tool-hex {
     width: var(--hex-sm);
     opacity: 0.8;
@@ -647,7 +617,10 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   flex-wrap: wrap;
   gap: 10px;
 }
-.elsewhere li { flex: 1 1 auto; }
+/* Contact tiles share one width: 1, 2 or 4 per row, so none is left stranded. */
+.contact .elsewhere { display: grid; }
+@media (min-width: 600px) { .contact .elsewhere { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .contact .elsewhere { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .elsewhere a {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

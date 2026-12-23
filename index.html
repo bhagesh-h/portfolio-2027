@@ -26,15 +26,13 @@
   <link rel="preload" href="fonts/bricolage-grotesque-opsz.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Apply a saved theme before first paint so there is no flash. -->
+  <!-- Set the theme (saved choice, else the system's) before first paint so there is no flash. -->
   <script>
     (function () {
-      var d = document.documentElement;
-      d.classList.add('js');
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
-      } catch (e) {}
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
   <script src="js/main.js" defer></script>
@@ -62,7 +60,7 @@
        Cells only light up in empty space, never under text or other elements. -->
   <div class="dna-layer" aria-hidden="true"></div>
 
-  <!-- Inline icon sprite. Brand marks: Simple Icons (CC0), also saved in img/icons/. -->
+  <!-- Inline icon sprite. Brand marks: Simple Icons (CC0). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -143,14 +141,19 @@
         <li class="tool">
           <span class="tool-bg" aria-hidden="true"></span>
           <button class="tool-hex" type="button" aria-expanded="false" aria-controls="tool-panel-1">
-            <img src="img/tool-cyraven-560.webp" srcset="img/tool-cyraven-360.webp 360w, img/tool-cyraven-560.webp 560w, img/tool-cyraven-840.webp 840w" sizes="(min-width: 760px) 230px, 44vw" width="560" height="653" alt="cyRAVEN" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif"
+                      srcset="img/tool-cyraven-360.avif 360w, img/tool-cyraven-560.avif 560w, img/tool-cyraven-840.avif 840w"
+                      sizes="(min-width: 760px) min(22vw, 250px), min(44vw, 200px)">
+              <img src="img/tool-cyraven-560.webp" width="560" height="653" alt="cyRAVEN" loading="lazy" decoding="async">
+            </picture>
           </button>
           <div class="tool-panel" id="tool-panel-1">
             <div class="tool-panel-inner">
               <p class="tool-line">Immunophenotyping for multi-sample flow cytometry data, in R.</p>
               <p class="tool-links">
-                  <a href="https://bhagesh-h.github.io/cyRAVEN/" target="_blank" rel="noopener" aria-label="cyRAVEN documentation"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg><span class="label">Docs</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                  <a href="https://github.com/bhagesh-h/cyRAVEN" target="_blank" rel="noopener" aria-label="cyRAVEN source code"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg><span class="label">Source</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://bhagesh-h.github.io/cyRAVEN/" target="_blank" rel="noopener" aria-label="cyRAVEN documentation"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg><span class="label">Docs</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://github.com/bhagesh-h/cyRAVEN" target="_blank" rel="noopener" aria-label="cyRAVEN source code"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg><span class="label">Source</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </p>
             </div>
           </div>
@@ -159,14 +162,19 @@
         <li class="tool">
           <span class="tool-bg" aria-hidden="true"></span>
           <button class="tool-hex" type="button" aria-expanded="false" aria-controls="tool-panel-2">
-            <img src="img/tool-falconage-560.webp" srcset="img/tool-falconage-360.webp 360w, img/tool-falconage-560.webp 560w, img/tool-falconage-840.webp 840w" sizes="(min-width: 760px) 230px, 44vw" width="560" height="655" alt="FALCONAge" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif"
+                      srcset="img/tool-falconage-360.avif 360w, img/tool-falconage-560.avif 560w, img/tool-falconage-840.avif 840w"
+                      sizes="(min-width: 760px) min(22vw, 250px), min(44vw, 200px)">
+              <img src="img/tool-falconage-560.webp" width="560" height="655" alt="FALCONAge" loading="lazy" decoding="async">
+            </picture>
           </button>
           <div class="tool-panel" id="tool-panel-2">
             <div class="tool-panel-inner">
               <p class="tool-line">Biological age and aging-clock scoring from multiomic data.</p>
               <p class="tool-links">
-                  <a href="https://bhagesh-h.github.io/FALCONAge/" target="_blank" rel="noopener" aria-label="FALCONAge documentation"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg><span class="label">Docs</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                  <a href="https://github.com/bhagesh-h/FALCONAge" target="_blank" rel="noopener" aria-label="FALCONAge source code"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg><span class="label">Source</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://bhagesh-h.github.io/FALCONAge/" target="_blank" rel="noopener" aria-label="FALCONAge documentation"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg><span class="label">Docs</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://github.com/bhagesh-h/FALCONAge" target="_blank" rel="noopener" aria-label="FALCONAge source code"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg><span class="label">Source</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </p>
             </div>
           </div>
@@ -175,14 +183,19 @@
         <li class="tool">
           <span class="tool-bg" aria-hidden="true"></span>
           <button class="tool-hex" type="button" aria-expanded="false" aria-controls="tool-panel-3">
-            <img src="img/tool-sourcelens-560.webp" srcset="img/tool-sourcelens-360.webp 360w, img/tool-sourcelens-560.webp 560w, img/tool-sourcelens-840.webp 840w" sizes="(min-width: 760px) 230px, 44vw" width="560" height="633" alt="sourcelens" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif"
+                      srcset="img/tool-sourcelens-360.avif 360w, img/tool-sourcelens-560.avif 560w, img/tool-sourcelens-840.avif 840w"
+                      sizes="(min-width: 760px) min(22vw, 250px), min(44vw, 200px)">
+              <img src="img/tool-sourcelens-560.webp" width="560" height="633" alt="sourcelens" loading="lazy" decoding="async">
+            </picture>
           </button>
           <div class="tool-panel" id="tool-panel-3">
             <div class="tool-panel-inner">
               <p class="tool-line">The latest research on any topic, in one chronological catalogue.</p>
               <p class="tool-links">
-                  <a href="https://bhagesh-h.github.io/sourcelens/" target="_blank" rel="noopener" aria-label="sourcelens documentation"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg><span class="label">Docs</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                  <a href="https://github.com/bhagesh-h/sourcelens" target="_blank" rel="noopener" aria-label="sourcelens source code"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg><span class="label">Source</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://bhagesh-h.github.io/sourcelens/" target="_blank" rel="noopener" aria-label="sourcelens documentation"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg><span class="label">Docs</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://github.com/bhagesh-h/sourcelens" target="_blank" rel="noopener" aria-label="sourcelens source code"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg><span class="label">Source</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </p>
             </div>
           </div>
@@ -191,14 +204,19 @@
         <li class="tool" id="learning">
           <span class="tool-bg" aria-hidden="true"></span>
           <button class="tool-hex" type="button" aria-expanded="false" aria-controls="tool-panel-4">
-            <img src="img/tool-bioinfo-560.webp" srcset="img/tool-bioinfo-360.webp 360w, img/tool-bioinfo-560.webp 560w, img/tool-bioinfo-840.webp 840w" sizes="(min-width: 760px) 230px, 44vw" width="560" height="632" alt="Statistics for Bioinformatics" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif"
+                      srcset="img/tool-bioinfo-360.avif 360w, img/tool-bioinfo-560.avif 560w, img/tool-bioinfo-840.avif 840w"
+                      sizes="(min-width: 760px) min(22vw, 250px), min(44vw, 200px)">
+              <img src="img/tool-bioinfo-560.webp" width="560" height="632" alt="Statistics for Bioinformatics" loading="lazy" decoding="async">
+            </picture>
           </button>
           <div class="tool-panel" id="tool-panel-4">
             <div class="tool-panel-inner">
               <p class="tool-line">A statistics course for biological data, in R and Python.</p>
               <p class="tool-links">
-                  <a href="https://bhagesh-h.github.io/Bioinformatics/" target="_blank" rel="noopener" aria-label="Statistics for Bioinformatics course"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg><span class="label">Course</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                  <a href="https://github.com/bhagesh-h/Bioinformatics" target="_blank" rel="noopener" aria-label="Statistics for Bioinformatics source code"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg><span class="label">Source</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://bhagesh-h.github.io/Bioinformatics/" target="_blank" rel="noopener" aria-label="Statistics for Bioinformatics course"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg><span class="label">Course</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://github.com/bhagesh-h/Bioinformatics" target="_blank" rel="noopener" aria-label="Statistics for Bioinformatics source code"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg><span class="label">Source</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </p>
             </div>
           </div>
@@ -210,7 +228,7 @@
         <ul class="elsewhere" role="list">
           <li><a href="https://github.com/bhagesh-h?tab=repositories" target="_blank" rel="noopener" title="GitHub">
             <svg class="brand" aria-hidden="true"><use href="#i-github"/></svg>
-            <span class="visually-hidden">GitHub</span><span class="ew-handle">bhagesh-h</span>
+            <span class="visually-hidden">GitHub</span> <span class="ew-handle">bhagesh-h</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
       </div>
@@ -225,19 +243,19 @@
       <ul class="elsewhere" role="list">
         <li><a href="https://www.linkedin.com/in/bhagesh-hunakunti" target="_blank" rel="noopener" title="LinkedIn">
           <svg class="brand" aria-hidden="true"><use href="#i-linkedin"/></svg>
-          <span class="visually-hidden">LinkedIn</span><span class="ew-handle">bhagesh-hunakunti</span>
+          <span class="visually-hidden">LinkedIn</span> <span class="ew-handle">bhagesh-hunakunti</span>
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><a href="https://scholar.google.com/citations?user=2JvhaskAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar">
           <svg class="brand" aria-hidden="true"><use href="#i-googlescholar"/></svg>
-          <span class="visually-hidden">Google Scholar</span><span class="ew-handle">Publications</span>
+          <span class="visually-hidden">Google Scholar</span> <span class="ew-handle">Publications</span>
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><a href="https://www.youtube.com/@bhagesh-h" target="_blank" rel="noopener" title="YouTube">
           <svg class="brand" aria-hidden="true"><use href="#i-youtube"/></svg>
-          <span class="visually-hidden">YouTube</span><span class="ew-handle">@bhagesh-h</span>
+          <span class="visually-hidden">YouTube</span> <span class="ew-handle">@bhagesh-h</span>
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><a href="https://substack.com/@bhageshh" target="_blank" rel="noopener" title="Substack">
           <svg class="brand" aria-hidden="true"><use href="#i-substack"/></svg>
-          <span class="visually-hidden">Substack</span><span class="ew-handle">@bhageshh</span>
+          <span class="visually-hidden">Substack</span> <span class="ew-handle">@bhageshh</span>
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       </ul>
     </section>
